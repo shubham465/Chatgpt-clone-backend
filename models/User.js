@@ -8,8 +8,6 @@ const userSchema = mongoose.Schema({
     required: true
   },
   password: String,
-  role: String,
-  createdAt: {type: Date, default: Date.now()}
 })
 
 module.exports = mongoose.model("User", userSchema);
