@@ -13,6 +13,11 @@ app.use('/api/jobs', require('./routes/jobRoutes'))
 app.use('/api/auth', require('./routes/userRoutes'))
 app.use('/chat', require('./routes/chatRoutes'))
 
-app.listen(8000, (req, res)=> {
-    console.log('listening in localhost 8000')
-})
+module.exports = app;
+
+const port = 8000;
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`App is running on port : ${port}`);
+  });
+}
